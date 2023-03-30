@@ -1,4 +1,4 @@
-ST.DB is laid out as a little-endian file describing the soundtracks and songs resident on the Xbox. There are three structures used to describe this data:
+ST.DB is laid out as a little-endian file describing the soundtracks and songs resident on the Xbox. There are three structures used to describe this data detailed below.
 
 ## Structures
 Each structure is 512 bytes in size making it easy to parse the file by striding a fixed amount. Padding only noted to account for alignment.
@@ -55,3 +55,24 @@ ST.DB is laid out with fixed addresses for sections of the file. Padding is arbi
 | 0xCA00  | Song Group 1 |
 | 0xCC00  | Song Group 2 |
 |   ...   | Song Group n |
+
+## File Structure
+The songs themselves are encoded in WMA8 at 128 kbps CBR with a 44.1 kHz sample rate, 16/32-bit depth, and in stereo. They are laid out on the E: drive in their folders corresponding to a song group. The root directory is `E:\TDATA\FFFE0000\music` and each subdirectory is a 0-padded 4 digit decimal integer corresponding to the song group ID. Within each folder lies the actual WMA files which are 0-padded 8 digit decimal integers corresponding to their song IDs, with a .wma extension.
+
+    E:\TDATA\FFFE0000\music\
+                             0000\
+                                   00000000.wma
+                                   00000001.wma
+                                   ...
+                                   00000005.wma
+                             0001\ 
+                                   00000006.wma
+                                   00000007.wma
+                                   ...
+                                   00000011.wma
+                             ...
+                             8399\
+                                   00050394.wma
+                                   00050395.wma
+                                   ...
+                                   00050399.wma
